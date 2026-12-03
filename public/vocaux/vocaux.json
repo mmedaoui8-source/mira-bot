@@ -1,0 +1,9 @@
+{
+  "_comment": "Vocaux préparés à l'avance (Magnific). Mets le fichier dans ce dossier (format .m4a, .wav, .aac ou .mp4) et décris ce qu'il dit. Le bot les utilise en priorité pour les questions fréquentes. Laisse 'fichier' vide tant que le vocal n'existe pas.",
+  "vocaux": [
+    { "cle": "prix_booster", "fichier": "", "contenu": "Les prix : poitrine 3500 DA, fesses 2900 DA, pack duo 6400 DA avec un pot fesses offert, paiement à la livraison dans les 58 wilayas." },
+    { "cle": "utilisation", "fichier": "", "contenu": "Comment utiliser Booster Volume : massage circulaire matin et soir sur peau propre." },
+    { "cle": "livraison", "fichier": "", "contenu": "Livraison dans les 58 wilayas, paiement à la réception, le livreur appelle avant de passer." },
+    { "cle": "ingredients", "fichier": "", "contenu": "Les ingrédients : Volufiline, acide hyaluronique, huile d'Akpi, fenugrec, jojoba." }
+  ]
+}
