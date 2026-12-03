@@ -1,0 +1,51 @@
+# Déploiement sur Render en un clic (Blueprint). Les clés se remplissent dans l'onglet Environment.
+services:
+  - type: web
+    name: mira-bot
+    runtime: node
+    plan: starter          # ~7 $/mois : le serveur ne s'endort jamais (le plan gratuit s'endort et rate des messages)
+    buildCommand: "true"
+    startCommand: node src/server.js
+    healthCheckPath: /
+    # Petit disque permanent (~0,25 $/mois) : le journal d'apprentissage survit aux redémarrages.
+    disk:
+      name: donnees
+      mountPath: /var/data
+      sizeGB: 1
+    envVars:
+      - key: MODE
+        value: apprentissage   # passer à « actif » après la semaine d'apprentissage
+      - key: ADMIN_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /var/data
+      - key: IG_ACCOUNT_ID
+        sync: false
+      - key: IG_ACCESS_TOKEN
+        sync: false
+      - key: META_APP_SECRET
+        sync: false
+      - key: WEBHOOK_VERIFY_TOKEN
+        generateValue: true
+      - key: PUBLIC_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: CLAUDE_MODEL
+        value: claude-sonnet-5-5
+      - key: ELEVENLABS_API_KEY
+        sync: false
+      - key: ELEVENLABS_VOICE_ID
+        sync: false
+      - key: SHEET_ENDPOINT
+        sync: false
+      - key: BOT_ACTIF
+        value: "1"
+      - key: REPONDRE_COMMENTAIRES
+        value: "1"
+      - key: PAUSE_HEURES
+        value: "12"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false
+      - key: TELEGRAM_CHAT_ID
+        sync: false
